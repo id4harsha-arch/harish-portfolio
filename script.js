@@ -1,95 +1,111 @@
-// ==================== THEME TOGGLE ====================
-// Wait for DOM to be fully loaded
-document.addEventListener('DOMContentLoaded', function() {
-    const themeToggle = document.getElementById('themeToggle');
-    const htmlElement = document.documentElement;
+document.addEventListener("DOMContentLoaded", () => {
 
-    // Check for saved theme preference or default to light mode
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    htmlElement.setAttribute('data-theme', savedTheme);
+    /* ================= THEME TOGGLE ================= */
 
-    // Toggle theme function
-    function toggleTheme() {
-        const currentTheme = htmlElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-        
-        htmlElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        
-        console.log('Theme changed to:', newTheme); // For debugging
+    const toggleBtn = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    const savedTheme = localStorage.getItem("theme") || "light";
+    root.setAttribute("data-theme", savedTheme);
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+            const currentTheme = root.getAttribute("data-theme");
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            root.setAttribute("data-theme", newTheme);
+            localStorage.setItem("theme", newTheme);
+        });
     }
 
-    // Add click event listener
-    if (themeToggle) {
-        themeToggle.addEventListener('click', toggleTheme);
-        console.log('Theme toggle initialized'); // For debugging
-    } else {
-        console.error('Theme toggle button not found!'); // For debugging
-    }
 
-    // ==================== SMOOTH SCROLLING ====================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+    /* ================= HAMBURGER MENU ================= */
+
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    if (hamburger && mobileMenu) {
+
+        hamburger.addEventListener("click", () => {
+
+            const isExpanded =
+                mobileMenu.classList.contains("active");
+
+            mobileMenu.classList.toggle("active");
+            hamburger.setAttribute("aria-expanded", !isExpanded);
+
+            const icon = hamburger.querySelector("i");
+
+            if (mobileMenu.classList.contains("active")) {
+                icon.classList.replace("fa-bars", "fa-times");
+            } else {
+                icon.classList.replace("fa-times", "fa-bars");
             }
         });
-    });
 
-    // ==================== SCROLL ANIMATIONS ====================
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
+        mobileMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.remove("active");
+                hamburger.setAttribute("aria-expanded", "false");
+
+                const icon = hamburger.querySelector("i");
+                icon.classList.replace("fa-times", "fa-bars");
+            });
+        });
+    }
+
+
+    /* ================= SCROLL ANIMATIONS ================= */
 
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry, index) => {
             if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+                entry.target.style.transitionDelay =
+                    `${index * 0.05}s`;
+
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
             }
         });
-    }, observerOptions);
+    }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+    });
 
-    // Observe all animated elements
-    document.querySelectorAll('.project-card, .timeline-item, .other-project-card, .skill-tag').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    document.querySelectorAll(
+        ".case-study-card, .timeline-item, .other-project-card-figma, .skill-tag"
+    ).forEach(el => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(30px)";
+        el.style.transition =
+            "opacity 0.6s ease, transform 0.6s ease";
         observer.observe(el);
     });
 
-    // ==================== PROJECT CARD CLICKS ====================
-    document.querySelectorAll('.project-card.clickable, .other-project-card.clickable').forEach(card => {
-        card.addEventListener('click', function() {
-            // Add your project link logic here
-            this.style.transform = 'scale(0.98)';
-            setTimeout(() => {
-                this.style.transform = '';
-            }, 200);
-            
-            console.log('Project card clicked!');
-        });
-    });
 
-    // ==================== NAVBAR SCROLL EFFECT ====================
+    /* ================= NAVBAR SCROLL ================= */
+
     let lastScroll = 0;
-    const navbar = document.querySelector('.navbar');
+    const navbar = document.querySelector(".navbar");
 
-    window.addEventListener('scroll', () => {
+    window.addEventListener("scroll", () => {
+
         const currentScroll = window.pageYOffset;
-        
-        if (currentScroll > lastScroll && currentScroll > 100) {
-            navbar.style.transform = 'translateY(-100%)';
+
+        if (currentScroll > 20) {
+            navbar.classList.add("scrolled");
         } else {
-            navbar.style.transform = 'translateY(0)';
+            navbar.classList.remove("scrolled");
         }
-        
+
+        if (currentScroll > lastScroll && currentScroll > 120) {
+            navbar.style.transform = "translateY(-100%)";
+        } else {
+            navbar.style.transform = "translateY(0)";
+        }
+
         lastScroll = currentScroll;
     });
+
 });
