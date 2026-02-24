@@ -4,221 +4,341 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Harish Chikkala - Product Designer</title>
-    <!-- Satoshi Font -->
+    
+    <!-- Fonts from Figma -->
+    <link href="https://fonts.googleapis.com/css2?family=Lustria&display=swap" rel="stylesheet">
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for hamburger icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Skip to content for accessibility -->
+    <a href="#main-content" class="skip-to-content">Skip to content</a>
+
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-content">
-                <a href="#" class="logo">
-                    <img src="images/logo.svg" alt="HC Logo" class="logo-img">
-                    <span>Harish Chikkala</span>
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+        <div class="nav-content">
+
+            <!-- Logo -->
+            <a href="#" class="logo" aria-label="Harish Chikkala - Home">
+                <img src="images/logo.svg" alt="" class="logo-img">
+            </a>
+
+            <div class="nav-right">
+
+                <!-- Desktop Links -->
+                <div class="nav-links">
+                    <a href="#work">Work</a>
+                    <a href="#experience">Experience</a>
+                </div>
+
+                <!-- Desktop Resume CTA -->
+                <a
+                    href="https://docs.google.com/document/d/1JSGRoLIFvZofzvaK-5IPG6kjkQlzn7YW/edit?usp=sharing&ouid=106792437757477071861&rtpof=true&sd=true"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="resume-btn desktop-only"
+                >
+                    <i class="fa-regular fa-file"></i>
+                    <span>View Resume</span>
                 </a>
-                <div class="nav-right">
-                    <div class="nav-links">
-                        <a href="#work">Work</a>
-                        <a href="#skills">Skills</a>
-                        <a href="#experience">Experience</a>
-                        <a href="#contact">Contact</a>
-                    </div>
-                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/>
-                            <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.5 4.5L14 6M6 14L4.5 15.5M15.5 15.5L14 14M6 6L4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                        <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M17 10.5C16.1 14.6 12.6 17.5 8.5 17.5C4.4 17.5 1 14.1 1 10C1 5.9 3.9 2.4 8 1.5C7.4 2.3 7 3.4 7 4.5C7 7.5 9.5 10 12.5 10C13.6 10 14.7 9.6 15.5 9C15.8 9.5 16 10 16.3 10.5H17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
+
+                <!-- Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+
+    <!-- SUN -->
+    <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20">
+        <circle cx="12" cy="12" r="5"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"/>
+        <g stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="4"/>
+            <line x1="12" y1="20" x2="12" y2="23"/>
+            <line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/>
+            <line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/>
+            <line x1="1" y1="12" x2="4" y2="12"/>
+            <line x1="20" y1="12" x2="23" y2="12"/>
+            <line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/>
+            <line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/>
+        </g>
+    </svg>
+
+    <!-- MOON -->
+    <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20">
+        <path
+            d="M21 12.8A9 9 0 1 1 11.2 3
+               7 7 0 0 0 21 12.8Z"
+            fill="currentColor"/>
+    </svg>
+
+</button>
+
+                <!-- SINGLE Hamburger -->
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+
             </div>
         </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <img src="images/profile.jpg" alt="Harish Chikkala" class="profile-img">
-                <h1 class="hero-title">Harish Chikkala</h1>
-                <h2 class="hero-subtitle">Senior Product Designer building scalable, trustworthy enterprise platforms</h2>
-                <p class="hero-description">
-                    I design complex, data-heavy systems into clear, compliant and user-centric experiences - balancing AI, security, and operational efficiency.
-                </p>
-                <p class="hero-location">
-                    Hyderabad, Telangana, India • Available worldwide
-                </p>
-            </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+
+            <!-- Mobile Resume CTA -->
+            <a
+                href="https://docs.google.com/document/d/1JSGRoLIFvZofzvaK-5IPG6kjkQlzn7YW/edit?usp=sharing&ouid=106792437757477071861&rtpof=true&sd=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="resume-btn mobile-resume"
+            >
+                <i class="fa-regular fa-file"></i>
+                View Resume
+            </a>
         </div>
-    </section>
 
-    <!-- Projects Section -->
-    <section id="work" class="projects">
-        <div class="container">
-            <h2 class="section-title">Selected Work</h2>
-            
-            <!-- Project 1 -->
-            <div class="project-card clickable">
-                <div class="project-image">
-                    <img src="images/crm-project.png" alt="CRM AI Project">
-                    <div class="project-overlay">
-                        <span class="view-project">View Project →</span>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <span class="project-client">SALESFORCE REIMAGINED</span>
-                    <h3 class="project-title">Transforming CRM with AI-Driven Decision Intelligence</h3>
-                    <p class="project-description">Consolidated fragmented CRM tools into a complete platform that supports 200+ users, introduces AI-driven decision-making, and reduces manual workflows by 30%.</p>
-                    <div class="project-tags">
-                        <span class="tag">UX/UI Redesign & Change Management</span>
-                        <span class="tag">95% Reduction in Negative Feedback</span>
-                    </div>
-                </div>
-            </div>
+    </div>
+</nav>
 
-            <!-- Project 2 -->
-            <div class="project-card clickable">
-                <div class="project-image">
-                    <img src="images/alerts-project.png" alt="Operational Alerts">
-                    <div class="project-overlay">
-                        <span class="view-project">View Project →</span>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <span class="project-client">ALERTS PLATFORM</span>
-                    <h3 class="project-title">Operational Alerts, Simplified</h3>
-                    <p class="project-description">Redesigned alert workflows to reduce noise and enable faster, more confident decisions.</p>
-                    <div class="project-tags">
-                        <span class="tag">30% Improvement in Task Completion</span>
-                        <span class="tag">90% Reduction in Alert Noise</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card clickable">
-                <div class="project-image">
-                    <img src="images/campaign-project.png" alt="Campaign Manager">
-                    <div class="project-overlay">
-                        <span class="view-project">View Project →</span>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <span class="project-client">CAMPAIGN MANAGER</span>
-                    <h3 class="project-title">Driving revenue growth with Campaign Manager</h3>
-                    <p class="project-description">Solving legacy systems into a guided workflow that streamlines campaign setup, execution, and reporting.</p>
-                    <div class="project-tags">
-                        <span class="tag">Faster Campaign Setup</span>
-                        <span class="tag">Improved Weekly Revenues</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Other Projects -->
-            <div class="other-projects">
-                <h3 class="subsection-title">Other Projects</h3>
-                <div class="other-projects-grid">
-                    <div class="other-project-card clickable">
-                        <div class="other-project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                            <img src="images/horse-racing-project.png" alt="Horse Racing">
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-profile-wrapper">
+                        <img src="images/profile.jpg" alt="Harish Chikkala - Senior Product Designer" class="profile-img">
+                        <div class="hero-badge">
+                            <span>Harish Chikkala</span>
                         </div>
-                        <div class="other-project-content">
-                            <h4 class="other-project-title">Bringing the Action to Life:</h4>
-                            <p class="other-project-subtitle">Enabling In-Play Betting for Horse Racing</p>
-                            <span class="other-tag">HLS Play Rating</span>
-                        </div>
-                        <div class="card-shine"></div>
                     </div>
-                    <div class="other-project-card clickable">
-                        <div class="other-project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                            <img src="images/wallet-project.png" alt="Wallet SG">
-                        </div>
-                        <div class="other-project-content">
-                            <h4 class="other-project-title">Making the Invisible Visible:</h4>
-                            <p class="other-project-subtitle">Redesigning Multi-Brand Payment Management</p>
-                            <span class="other-tag">Wallet SG</span>
-                        </div>
-                        <div class="card-shine"></div>
-                    </div>
+                    
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Senior Product Designer building scalable,</span><br>
+                        <span class="gradient-text">trustworthy enterprise platforms</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        I design complex, data-heavy systems into clear, compliant, and user-centric experiences - balancing AI, usability, and operational risk.
+                    </p>
+                    
+                    <p class="hero-tags">
+                        CRM · AI-assisted workflows · Enterprise UX · Design systems
+                    </p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills</h2>
-            <div class="skills-grid">
-                <span class="skill-tag">Interface Design</span>
-                <span class="skill-tag">User Research</span>
-                <span class="skill-tag">Usability Testing</span>
-                <span class="skill-tag">Information Architecture</span>
-                <span class="skill-tag">Design System</span>
-                <span class="skill-tag">High-Fidelity UI</span>
-                <span class="skill-tag">Design Thinking</span>
-                <span class="skill-tag">Prototyping</span>
-                <span class="skill-tag">Wireframing</span>
-                <span class="skill-tag">Visual Design</span>
-                <span class="skill-tag">User-centric designing</span>
-                <span class="skill-tag">Figma</span>
-                <span class="skill-tag">Framer</span>
-                <span class="skill-tag">FigJam</span>
-            </div>
-        </div>
-    </section>
+        <!-- Projects / Case Studies Section -->
+        <section id="work" class="projects">
+            <div class="container">
+                <div class="projects-wrapper">
+                    
+                    <!-- Case Study 1 - CRM -->
+                    <article class="case-study-card">
+                        <div class="case-study-image">
+                            <img src="images/crm-project.png" alt="CRM AI-Driven Decision Intelligence project screenshot">
+                        </div>
+                        <div class="case-study-content">
+                            <div class="case-study-header">
+                                <span class="case-study-category">UNIFIED CRM (AI-DRIVEN)</span>
+                                <h3 class="case-study-title">Transforming CRM with AI-Driven Decision Intelligence</h3>
+                                <p class="case-study-description">Consolidated fragmented CRM tools into a compliant platform that supports safe, transparent AI usage.</p>
+                            </div>
+                            <div class="case-study-tags">
+                                <span class="case-tag">25% increase in Campaign Engagement</span>
+                                <span class="case-tag">50% Reduction on Operational Overhead</span>
+                            </div>
+                        </div>
+                    </article>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3 class="timeline-title">Senior Product Designer</h3>
-                        <p class="company">Emitan India</p>
-                        <p class="period">Dec 2021 - Present</p>
+                    <!-- Case Study 2 - Alerts -->
+                    <article class="case-study-card">
+                        <div class="case-study-image">
+                            <img src="images/alerts-project.png" alt="Operational Alerts platform screenshot">
+                        </div>
+                        <div class="case-study-content">
+                            <div class="case-study-header">
+                                <span class="case-study-category">JARVIS ALERTS</span>
+                                <h3 class="case-study-title">Operational Alerts, Simplified</h3>
+                                <p class="case-study-description">Redesigned alert workflows to reduce noise and enable faster, more confident decisions.</p>
+                            </div>
+                            <div class="case-study-tags">
+                                <span class="case-tag">25% Improvement in Task Completion</span>
+                                <span class="case-tag">30% Reduction in Errors</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case Study 3 - Campaign Manager -->
+                    <article class="case-study-card">
+                        <div class="case-study-image">
+                            <img src="images/campaign-project.png" alt="Campaign Manager platform screenshot">
+                        </div>
+                        <div class="case-study-content">
+                            <div class="case-study-header">
+                                <span class="case-study-category">CAMPAIGN MANAGER</span>
+                                <h3 class="case-study-title">Driving revenue growth with Campaign Manager</h3>
+                                <p class="case-study-description">Unified legacy systems into a guided workflow that reduced errors and accelerated campaign setup</p>
+                            </div>
+                            <div class="case-study-tags">
+                                <span class="case-tag">32% Faster Campaign Setup</span>
+                                <span class="case-tag">82% player Weekly Retention</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Other Projects -->
+                    <div class="other-projects">
+                        <h2 class="other-projects-heading">Other Projects</h2>
+                        <div class="other-projects-grid">
+                            
+                            <!-- Project Card 1 - Horse Racing -->
+                            <article class="other-project-card-figma clickable">
+                                <div class="other-project-wrapper">
+                                    <div class="other-project-image-figma">
+                                        <img src="images/horse-racing-project.png" alt="Horse Racing In-Play Betting interface">
+                                    </div>
+                                    <div class="other-project-border"></div>
+                                    <div class="other-project-fade"></div>
+                                    <div class="other-project-overlay">
+                                        <div class="other-project-overlay-content">
+                                            <span class="other-project-badge">Labrokes Betstation</span>
+                                            <h3 class="other-project-overlay-title">HR In-Play Betting</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Project Card 2 - Wallet -->
+                            <article class="other-project-card-figma clickable">
+                                <div class="other-project-wrapper">
+                                    <div class="other-project-image-figma">
+                                        <img src="images/wallet-project.png" alt="Wallet 3.0 Payment System interface">
+                                    </div>
+                                    <div class="other-project-border"></div>
+                                    <div class="other-project-fade"></div>
+                                    <div class="other-project-overlay">
+                                        <div class="other-project-overlay-content">
+                                            <span class="other-project-badge">Player Payments</span>
+                                            <h3 class="other-project-overlay-title">Wallet 3.0</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                            
+                        </div>
                     </div>
+                    
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3 class="timeline-title">Consultant UX Designer</h3>
-                        <p class="company">OZF Info Solutions Pvt Ltd</p>
-                        <p class="period">Nov 2021 - Aug 2022</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills">
+            <div class="container">
+                <h2 class="section-title">Skills</h2>
+                <div class="skills-grid" role="list">
+                    <span class="skill-tag" role="listitem">Interface Design</span>
+                    <span class="skill-tag" role="listitem">User Research</span>
+                    <span class="skill-tag" role="listitem">Usability Testing</span>
+                    <span class="skill-tag" role="listitem">Information Architecture</span>
+                    <span class="skill-tag" role="listitem">Design System</span>
+                    <span class="skill-tag" role="listitem">High-Fidelity UI</span>
+                    <span class="skill-tag" role="listitem">Design Thinking</span>
+                    <span class="skill-tag" role="listitem">Prototyping</span>
+                    <span class="skill-tag" role="listitem">Wireframing</span>
+                    <span class="skill-tag" role="listitem">Visual Design</span>
+                    <span class="skill-tag" role="listitem">User-centric designing</span>
+                    <span class="skill-tag" role="listitem">Figma</span>
+                    <span class="skill-tag" role="listitem">Framer</span>
+                    <span class="skill-tag" role="listitem">FigJam</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="experience">
+            <div class="container">
+                <h2 class="section-title">Experience</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-left">
+                                <h3 class="timeline-title">Senior Product Designer</h3>
+                            </div>
+                            <div class="timeline-right">
+                                <p class="company">Entain India</p>
+                                <p class="period">Sep 2021 - Present</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3 class="timeline-title">UI/UX Designer</h3>
-                        <p class="company">Ksetra Info Systems</p>
-                        <p class="period">Aug 2020 - Nov 2021</p>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-left">
+                                <h3 class="timeline-title">Consultant UX Designer</h3>
+                            </div>
+                            <div class="timeline-right">
+                                <p class="company">O2F Info Solutions Pvt Ltd</p>
+                                <p class="period">Mar 2021 - Aug 2021</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3 class="timeline-title">UI/UX Designer</h3>
-                        <p class="company">Clorder, Inc</p>
-                        <p class="period">Mar 2019 - Jul 2020</p>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-left">
+                                <h3 class="timeline-title">UI/UX Designer</h3>
+                            </div>
+                            <div class="timeline-right">
+                                <p class="company">Kaara Info Systems</p>
+                                <p class="period">Aug 2019 - Feb 2021</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-left">
+                                <h3 class="timeline-title">UI/UX Designer</h3>
+                            </div>
+                            <div class="timeline-right">
+                                <p class="company">Clorder. Inc</p>
+                                <p class="period">Feb 2017 - Jul 2019</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer id="contact" class="footer">
+    <footer id="contact" class="footer" role="contentinfo">
         <div class="container">
             <h2 class="footer-title">Designing intuitive, user-focused digital products.</h2>
-            <div class="footer-links">
-                <a href="https://docs.google.com/document/d/1JSGRoLIFvZofzvaK-5IPG6kjkQlzn7YW/edit?usp=sharing&ouid=106792437757477071861&rtpof=true&sd=true" target="_blank">Resume</a>
-                <a href="https://www.linkedin.com/in/harish-chikkala-95325b17b/" target="_blank">LinkedIn</a>
-                <a href="mailto:id4harsha@gmail.com">Email</a>
-                <a href="tel:+917207779845">+91 7207779845</a>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <div class="footer-links">
+                    <a href="#" aria-label="Navigate to Home">Home</a>
+                    <a href="#work" aria-label="Navigate to Work section">Work</a>
+                    <a href="#experience" aria-label="Navigate to Experience section">Experience</a>
+                </div>
+            </nav>
+            <div class="footer-bottom">
+                <p class="copyright">© 2025 Harish Chikkala • Open to Senior Product Designer opportunities.</p>
+                <div class="footer-contact">
+                    <a href="https://www.linkedin.com/in/harish-chikkala-95325b17b/" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile">Linkedin</a>
+                    <a href="mailto:id4harsha@gmail.com" aria-label="Send email">Mail</a>
+                    <a href="tel:+917207779845" aria-label="Call phone number">+91 7207779845</a>
+                </div>
             </div>
-            <p class="copyright">© 2025 Harish Chikkala • Senior Product Designer specializing in enterprise platforms</p>
         </div>
     </footer>
 
